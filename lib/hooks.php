@@ -259,7 +259,7 @@ function tinyMCE_editor_dynamic_styles( $mceInit ) {
     return $mceInit;
 }
 
-add_filter( 'taxonomy_labels_post_tag', function ( $labels ) {
+add_filter('taxonomy_labels_post_tag', function ( $labels ) {
     $labels->name = 'Aiheet';
     $labels->singular_name = 'Aihe';
     $labels->menu_name = 'Aiheet';
@@ -270,4 +270,4 @@ add_filter( 'taxonomy_labels_post_tag', function ( $labels ) {
     $labels->separate_items_with_commas = 'Erottele aiheet pilkulla';
     $labels->choose_from_most_used = 'Valitse eniten käytetyistä aiheista';
     return $labels;
-} );
+});

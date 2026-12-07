@@ -3,13 +3,29 @@
   
 
     <?php if(ICL_LANGUAGE_CODE=='en'): ?>
-        <a class="b-site-header__logo b-site-header-en" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"><?php bloginfo('name'); ?></a>
+        <a class="b-site-header__logo b-site-header-en" 
+            href="<?php bloginfo('url'); ?>" 
+            title="<?php bloginfo('name'); ?>">
+            <?php bloginfo('name'); ?>
+        </a>
     <?php elseif(ICL_LANGUAGE_CODE=='fi'): ?>
-        <a class="b-site-header__logo b-site-header-fi" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"><?php bloginfo('name'); ?></a>
+        <a class="b-site-header__logo b-site-header-fi" 
+            href="<?php bloginfo('url'); ?>" 
+            title="<?php bloginfo('name'); ?>">
+            <?php bloginfo('name'); ?>
+        </a>
     <?php elseif(ICL_LANGUAGE_CODE=='sv'): ?>
-        <a class="b-site-header__logo b-site-header-sv" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"><?php bloginfo('name'); ?></a>
+        <a class="b-site-header__logo b-site-header-sv" 
+            href="<?php bloginfo('url'); ?>" 
+            title="<?php bloginfo('name'); ?>">
+            <?php bloginfo('name'); ?>
+        </a>
     <?php else: ?>
-        <a class="b-site-header__logo b-site-header-fi" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"><?php bloginfo('name'); ?></a>
+        <a class="b-site-header__logo b-site-header-fi" 
+            href="<?php bloginfo('url'); ?>" 
+            title="<?php bloginfo('name'); ?>">
+            <?php bloginfo('name'); ?>
+        </a>
     <?php endif; ?>
      
 

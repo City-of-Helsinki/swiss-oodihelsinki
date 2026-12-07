@@ -36,15 +36,28 @@ City of Helsinki: Helsinki Library" alt="Helsinki Library" width="400">
                         </a>
                 <?php elseif(ICL_LANGUAGE_CODE=='fi'): ?>
                     <a href="https://www.hel.fi/kirjasto" title="hel.fi/kirjasto Avautuu uuteen sivustoon">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/helsinki_kirjasto.svg" alt="Helsinki kirjasto" width="400" height="141">
+                        <img 
+                            src="<?php echo get_template_directory_uri(); ?>/assets/img/helsinki_kirjasto.svg" 
+                            alt="Helsinki kirjasto" 
+                            width="400" 
+                            height="141">
                     </a>
                 <?php elseif(ICL_LANGUAGE_CODE=='sv'): ?>
                     <a href="https://www.hel.fi/bibliotek" title="hel.fi/bibliotek Länk leder till extern tjänst">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/helsingfors_bibliotek.svg" aria-label="Helsingfors stad: Helsingfors bibliotek" alt="Helsingfors bibliotek" width="400">
+                        <img 
+                            src="<?php echo get_template_directory_uri(); ?>/assets/img/helsingfors_bibliotek.svg" 
+                            aria-label="Helsingfors stad: Helsingfors bibliotek" 
+                            alt="Helsingfors bibliotek" 
+                            width="400">
                     </a>
                 <?php else: ?>
                     <a href="https://www.hel.fi/kirjasto" title="hel.fi/kirjasto Avautuu uuteen sivustoon">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/helsinki_kirjasto.svg" aria-label="Helsingin kaupunki: Helsinki kirjasto" alt="Helsinki kirjasto" width="400" height="141">
+                        <img 
+                            src="<?php echo get_template_directory_uri(); ?>/assets/img/helsinki_kirjasto.svg" 
+                            aria-label="Helsingin kaupunki: Helsinki kirjasto" 
+                            alt="Helsinki kirjasto" 
+                            width="400" 
+                            height="141">
                     </a>
                 <?php endif; ?>
         

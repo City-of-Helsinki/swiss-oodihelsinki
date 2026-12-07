@@ -501,21 +501,15 @@ class Filter extends React.Component {
 
                 {!loading && !error && hasMorePosts && (
 
-                    <a
-                        className="b-blog__loadmore"
-                        aria-label={window.swissLocalization['show_more']}
-                        href="#"
-                        onClick={this.handleShowMore}
-                    >
-
-                        <span
-                            aria-hidden="true"
-                            className="c-btn js-loadmore"
+                    <div className="b-blog__loadmore-container">
+                        <button
+                            type="button"
+                            className="b-blog__loadmore c-btn js-loadmore"
+                            onClick={this.handleShowMore}
                         >
                             {window.swissLocalization['show_more']}
-                        </span>
-
-                    </a>
+                        </button>
+                    </div>
 
                 )}
 

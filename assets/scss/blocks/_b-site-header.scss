@@ -22,19 +22,16 @@
     &__logo {
         margin-left: auto;
         z-index: 200;
-        //background-image: url(../img/logo-black.svg);
         background-size: contain;
         background-repeat: no-repeat;
         background-position: center left;
         font-size: 0px;
-       // width: 150px;
         width: 250px;
         height: $b-site-header-height - 20px;
         @include bp(md) {
             width: 320px;
             height: 38px;
         }
-        //height: 44px;
         &.b-site-header-fi{
             width: 250px;
             height: $b-site-header-height - 20px;
@@ -51,33 +48,7 @@
             background-image: url(../img/oodi_tekstitunnus_sv.svg);
         }
     }
-/*
-    &__logohelsinki {
-        margin-left: auto;
-        z-index: 200;
-        background-image: url(../img/helsinki-logo2.svg);
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center left;
-        font-size: 0px;
-        width: 150px;
-        height: $b-site-header-height - 20px;
-    }*/
-/*
-    &__slogan {
-        display: flex;
-        flex: 1;
-        justify-content: flex-start;
-        padding-left: $b-navbar-horizontal-padding;
-
-        svg {
-            width: 100%;
-            height: auto;
-            max-width: 225px;
-            @include spacing(margin, left, itemspace);
-        }
-    }
-*/
+    
     &__opening-times-wrapper {
         display: flex;
         flex: 1;

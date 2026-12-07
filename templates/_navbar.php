@@ -6,7 +6,10 @@
         : 'fi';
     ?>
 
-    <a tabindex="-1" class="b-navbar__logo js-navbar-logo__<?= $lang ?>" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"></a>
+    <a tabindex="-1" class="b-navbar__logo js-navbar-logo__<?= $lang ?>" 
+        href="<?php bloginfo('url'); ?>" 
+        title="<?php bloginfo('name'); ?>">
+    </a>
 
         <div class="b-navbar__navigation">
             <?php
