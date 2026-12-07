@@ -1,10 +1,19 @@
 <header class="b-site-header js-site-header">
     <div class="b-site-header__container">
-        <a class="b-site-header__logo" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"><?php bloginfo('name'); ?></a>
+  
 
-        <div class="b-site-header__slogan">
-            <?php echo \Evermade\Swiss\template('_slogan.php'); ?>
-        </div>
+    <?php if(ICL_LANGUAGE_CODE=='en'): ?>
+        <a class="b-site-header__logo b-site-header-en" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"><?php bloginfo('name'); ?></a>
+    <?php elseif(ICL_LANGUAGE_CODE=='fi'): ?>
+        <a class="b-site-header__logo b-site-header-fi" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"><?php bloginfo('name'); ?></a>
+    <?php elseif(ICL_LANGUAGE_CODE=='sv'): ?>
+        <a class="b-site-header__logo b-site-header-sv" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"><?php bloginfo('name'); ?></a>
+    <?php else: ?>
+        <a class="b-site-header__logo b-site-header-fi" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"><?php bloginfo('name'); ?></a>
+    <?php endif; ?>
+     
+
+   
 
         <?php /* if ( !empty(get_field('opt_opening_times_link', 'option') ) ): ?>
               <div class="b-site-header__opening-times-wrapper" id="opening-times"></div>

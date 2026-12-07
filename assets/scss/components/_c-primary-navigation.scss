@@ -5,21 +5,21 @@
         margin: 0;
         padding: 0;
         text-align: center;
-        opacity:0;
-        left:-100vw;
+        opacity: 0;
+        left: -100vw;
 
         .has-open-navigation & {
-            opacity:1;
-            left:auto;
-            transition:$transition-default;
-            transition-delay:0.2s;
+            opacity: 1;
+            left: auto;
+            transition: $transition-default;
+            transition-delay: 0.2s;
         }
 
         @include bp(sm) {
             text-align: left;
             display: block;
-            left:auto;
-            opacity:1;
+            left: auto;
+            opacity: 1;
         }
     }
 
@@ -35,11 +35,14 @@
             background: transparent;
         }
 
+
+        @media screen and (max-width:767px){
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
         @include bp(lg, max) {
             margin-top: 2px;
             margin-bottom: 2px;
-            padding-top: 10px;
-            padding-bottom: 10px;
         }
 
         // Style currently active page in nav
@@ -56,25 +59,31 @@
             margin: 0;
             position: relative;
 
+            @media screen and (min-width:768px){
+                padding-bottom: 10px;
+                padding-top: 10px;
+            }
             @include bp(sm) {
                 width: auto;
                 margin: 0;
-
                 &:after {
                     content: "";
-                    height: 0px;
+                    height: 0;
                     display: block;
                     background: #000;
                     position: absolute;
-                    bottom: -10px;
+                    bottom: 0;
                     left: 0;
-                    right:0;
-                    margin-left:auto;
-                    margin-right:auto;
+                    right: 0;
+                    margin-left: auto;
+                    margin-right: auto;
                     transition: $transition-default;
-                    width:0;
+                    width: 0;
                 }
             }
+
+     
+
             .no-touch &:hover {
                 &:after {
                     width: 100%;
@@ -82,29 +91,35 @@
             }
         }
 
+        // Submenu item typography
         .c-primary-navigation__submenu & {
             @include font-size(md);
             @include font(regular);
         }
 
         @include bp(sm) {
-            position: static;
+            // Important: dropdown is positioned relative to parent
+            position: relative;
             display: inline-block;
             margin: 0 4rem 0 0;
+            //padding-bottom: 10px;
             @include font-size(h5);
 
             &:focus,
             &:hover {
                 > a:after {
-                    width:100%;
+                    width: 100%;
                     height: 2px;
                 }
             }
         }
 
+   
+
         &.is-active-parent,
         &.is-current-menu-item {
             color: #000;
+
             > a:after {
                 opacity: 1;
                 height: 2px;
@@ -120,6 +135,7 @@
         display: inline-block;
         background: #000;
         vertical-align: middle;
+        cursor: pointer;
 
         @include bp(sm) {
             margin-left: 5px;
@@ -134,65 +150,224 @@
     // Toggler for mobile menu
     &__mobile-toggle {
         display: block;
+
         @include bp(sm) {
             display: none;
         }
     }
 
+    // Dropdown submenu
     &__submenu {
         background: transparent;
         list-style: none;
         margin: 0;
         padding: 0;
-        display:none;
+        display: none;
         visibility: hidden;
-
         @include bp(sm) {
-            display:block;
-            transform:translateY(-100%);
-            transition:$transition-default;
-            z-index: -1;
+            display: block;
+
+            // Position directly below parent menu item
             position: absolute;
             top: 100%;
             left: 0;
+
+            // Dropdown dimensions
+            width: max-content;
             width: 100%;
+            //min-width: 200px;
+           //max-width: 300px;
+
+            min-width: 270px;
+            
+            // Dropdown appearance
             background: #fff;
-            padding: 1rem $b-navbar-horizontal-padding;
-            border-top: 1px solid $color-grey-lighter;
-            border-bottom: 1px solid $color-grey-lighter;
+            padding: 10px 0;
+            border: 1px solid $color-grey-lighter;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+            // Hidden state
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+
+            // Smooth animation
+            transition:
+                opacity 0.2s ease,
+                transform 0.2s ease,
+                visibility 0.2s ease;
+
+            // Ensure dropdown appears above page content
+            z-index: 100;
         }
 
+       /* @media screen and (min-width:1600px){
+            margin-top: 10px;
+        }
+            */
+
+        // Inner submenu wrapper
         &--inner {
-            @include container();
-            padding: 0; // Reset padding as this is an <ul> element
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: none;
         }
 
+        // Submenu items
         &__item {
             display: block;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+
             @include bp(sm) {
-                display: inline-block;
+            display: block;
+            width: 100%;
+ 
+                margin: 0;
+                padding: 0;
             }
         }
 
-        // Style for visible submenu
+        // Visible submenu
         &.is-visible {
-            display:block;
+            display: block;
             visibility: visible;
+
             @include bp(sm) {
-                transform:translateY(0);
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
             }
         }
 
-        // Style for third+ level submenus
+        // Third-level submenus
         .c-primary-navigation__submenu {
             background: transparent;
+
             @include bp(sm) {
+                position: absolute;
+                top: 0;
+                left: 100%;
+                width: max-content;
+                min-width: 200px;
+                max-width: 300px;
                 background: #fff;
+                z-index: 101;
             }
         }
     }
 
-    @include bp(sm, max) {
-        //display: none;
+    // Desktop dropdown item styling
+    @include bp(sm) {
+
+        &__submenu {
+
+            // Reset parent navigation item styles
+            .c-primary-navigation__item {
+                position: relative;
+                display: block;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                background: transparent;
+
+                @include font-size(md);
+                @include font(regular);
+
+                // Dropdown links
+                > a {
+                    display: block;
+                    width: 100%;
+                    padding: 12px 20px;
+                    margin: 0;
+                    color: #000;
+                    text-decoration: none;
+                    white-space: nowrap;
+                    box-sizing: border-box;
+
+                    transition:
+                        background-color 0.2s ease,
+                        color 0.2s ease;
+
+                    // Remove underline animation in dropdown
+                    &:after {
+                        display: none;
+                    }
+
+                    // Hover effect
+                    &:hover {
+                        background-color: #f5f5f5;
+                        color: #000;
+                    }
+
+                    // Keyboard focus
+                    &:focus-visible {
+                        background-color: #f5f5f5;
+                        outline: 2px solid #000;
+                        outline-offset: -2px;
+                    }
+                }
+
+                // Active submenu item
+                &.is-current-menu-item,
+                &[aria-current="page"] {
+                    > a {
+                        background-color: #f5f5f5;
+                        color: #000;
+                        font-weight: bold;
+                    }
+                }
+
+                // Nested submenu indicator
+                &.has-children {
+                    > a {
+                        padding-right: 35px;
+                    }
+                }
+            }
+
+            // Ensure nested lists are vertical
+            ul {
+                list-style: none;
+                margin: 0;
+                margin: 0 auto;
+                padding: 0;
+            }
+        }
+    }
+
+    // Mobile navigation styles 
+    @media screen and (max-width:767px){
+
+        &__submenu {
+            width: 100%;
+            max-width: none;
+            background: #fafafa;
+            border: 0;
+            box-shadow: none;
+            transform: none;
+            margin-top: 5px;
+            &.is-visible {
+                display: block;
+                visibility: visible;
+            }
+
+            .c-primary-navigation__item {
+                display: block;
+                width: 100%;
+                margin: 0;
+                padding: 8px 15px;
+                text-align: center;
+
+                a {
+                    display: inline-block;
+                    width: auto;
+                }
+            }
+        }
     }
 }

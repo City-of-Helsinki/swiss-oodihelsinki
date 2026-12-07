@@ -5,10 +5,9 @@ class Subnav_Walker_Nav_Menu extends \Walker_Nav_Menu
 {
     public function start_lvl(&$output, $depth = 0, $args = array())
     {
-        $output .= ' <button class="c-circle-plus js-menu-toggle closed" aria-expanded="false" aria-label="'.__('Toggle the sub-navigation for this item', 'swiss').'" tabindex="0">
-  <div class="circle">
-    <div class="horizontal"></div>
-    <div class="vertical"></div>
+        $output .= ' <button class="c-arrow-button js-menu-toggle closed" aria-expanded="false" aria-label="'.__('Toggle the sub-navigation for this item', 'swiss').'" tabindex="0">
+  <div class="c-arrow-button-arrow">
+    <span class="c-arrow-button-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 11.5L17 16.5L18.5 15L12 8.5L5.5 15L7 16.5L12 11.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"></path></svg></span>
   </div>
 </button>';
         $output .= '<ul class="c-primary-navigation__submenu js-submenu"><li><ul class="c-primary-navigation__submenu--inner">';

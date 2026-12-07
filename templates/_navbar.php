@@ -1,12 +1,19 @@
 <section class="b-navbar js-navbar js-sticky" role="navigation">
     <div class="b-navbar__container">
-        <a tabindex="-1" class="b-navbar__logo js-navbar-logo" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"></a>
+    <?php
+        $lang = in_array(ICL_LANGUAGE_CODE, ['en', 'fi', 'sv'])
+        ? ICL_LANGUAGE_CODE
+        : 'fi';
+    ?>
+
+    <a tabindex="-1" class="b-navbar__logo js-navbar-logo__<?= $lang ?>" href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>"></a>
 
         <div class="b-navbar__navigation">
             <?php
             /**
              * Add primary navigation using our custom primary navigation walker
              */
+            
             wp_nav_menu(array(
                 'theme_location' => 'header-navigation',
                 'walker'  => new \Evermade\Swiss\Subnav_Walker_Nav_Menu(),
@@ -45,6 +52,7 @@
                     'items_wrap' => '<ul id="%1$s" class="%2$s">%3$s</ul>'
                 ));
                 ?>
+                
             </div>
 
             <div class="b-navbar__mobile-wrapper__footer">

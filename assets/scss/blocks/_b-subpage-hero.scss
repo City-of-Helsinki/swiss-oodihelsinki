@@ -87,6 +87,29 @@
         //     background-attachment: fixed;
         // }
     }
+
+    &__inlineimg{
+        max-width: 80%;
+        margin-left: auto;
+        margin-right: auto;
+        @media screen and (min-width:750px) {
+            max-width: 90%;
+        }
+        @media screen and (min-width:1400px) {
+            max-width: 1270px;
+        }
+
+        img{
+            max-width:100%;
+            height:auto;
+            width: auto;
+            max-height: 847px;
+            object-fit: contain;
+            margin-right:auto;
+            margin-left:0;
+        }
+    }
+
     &__blog-main {
         width:100%;
     }

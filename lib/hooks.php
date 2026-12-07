@@ -258,3 +258,16 @@ function tinyMCE_editor_dynamic_styles( $mceInit ) {
     }
     return $mceInit;
 }
+
+add_filter( 'taxonomy_labels_post_tag', function ( $labels ) {
+    $labels->name = 'Aiheet';
+    $labels->singular_name = 'Aihe';
+    $labels->menu_name = 'Aiheet';
+    $labels->all_items = 'Kaikki aiheet';
+    $labels->add_new_item = 'Lisää aihe';
+    $labels->edit_item = 'Muokkaa aihetta';
+    $labels->search_items = 'Etsi aiheita';
+    $labels->separate_items_with_commas = 'Erottele aiheet pilkulla';
+    $labels->choose_from_most_used = 'Valitse eniten käytetyistä aiheista';
+    return $labels;
+} );

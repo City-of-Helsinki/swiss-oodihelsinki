@@ -3,7 +3,14 @@
     margin-bottom: 0.5rem;
     margin-top: 0.5rem;
     @include font-size(sm);
-    text-transform: capitalize;
+    padding: 0.5em 1em;
+    @include bp(sm) {
+        padding: 0.5em 2em;
+    }
+
+    &::first-letter {
+        text-transform: uppercase;
+    }
 
     &--clear {
         display:block;
@@ -29,4 +36,13 @@
         background: $color-text;
         color:#fff;
     }
+}
+
+html[lang="en-US"] {
+  .c-tag-filter {
+    &--clear {
+        text-transform: capitalize;
+        &::before { text-transform: capitalize;}
+    }
+  }
 }

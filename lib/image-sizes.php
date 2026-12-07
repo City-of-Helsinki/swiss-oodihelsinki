@@ -1,5 +1,6 @@
 <?php
 
+add_image_size('post_large', 1270);
 add_image_size('medium', 400, 400);
 add_image_size('medium-large', 650, 650);
 add_image_size('medium-large-square-crop', 650, 650, true); // cropped
