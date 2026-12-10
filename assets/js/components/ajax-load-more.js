@@ -1,17 +1,18 @@
 const React = require('react');
 const ReactDOM = require('react-dom');
 
-const parsedUrl = location.href.split('/tag/');
+// Get tag slug from URL if present
+const tagUrl = location.pathname.split('/tag/');
 
 let TagFromUrl = null;
 
-if(parsedUrl.length > 1) {
-    TagFromUrl = parsedUrl[1].split('/')[0];
+if (tagUrl.length > 1) {
+    TagFromUrl = decodeURIComponent(tagUrl[1].split('/')[0]);
 }
 
-//console.log(TagFromUrl);
 
-const Loading = props => {
+// Loading animation
+const Loading = () => {
     return (
         <div className="c-loading">
             <div className="c-loading__inner"></div>
@@ -21,54 +22,109 @@ const Loading = props => {
     );
 };
 
-const Tag = props => {
-    const tagClass = "c-btn c-tag-filter " + props.class;
+
+// Reusable filter button for tags
+const FilterButton = props => {
+    const filterClass = "c-btn c-tag-filter " + (props.active ? "active" : "default");
+
     return (
-        <div className={tagClass} tabIndex="0" onKeyUp={props.onKeyUp} onClick={props.onClick}>
+        <button
+            type="button"
+            className={filterClass}
+            aria-pressed={props.active}
+            onClick={props.onClick}
+        >
             {props.name}
+        </button>
+    );
+};
+
+
+// Post card
+const Item = ({
+    data: {
+        post_title,
+        post_image,
+        post_permalink,
+        post_date,
+        event_location,
+        event_starts,
+        event_ends,
+        custom_class
+    }
+}) => {
+
+    const style = {
+        backgroundImage: "url(" + post_image + ")",
+    };
+
+    const classes = 'c-card trigger-hover ' + (custom_class || '');
+
+    const eventFields = event_starts ? (
+        <div className="c-card__event-fields">
+
+            <div className="c-card__event-time">
+                <i className="c-icon c-icon__clock"></i>
+                {event_starts}
+            </div>
+
+            <div className="c-card__event-location">
+                <i className="c-icon c-icon__marker"></i>
+                {event_location}
+            </div>
+
+        </div>
+    ) : null;
+
+    const meta = <p>{post_date}</p>;
+
+    return (
+        <div className="l-cards__item">
+
+            <a
+                className={classes}
+                href={post_permalink}
+                aria-label={post_title}
+                title={post_title}
+            >
+
+                <div className="c-card__imagewrapper">
+                    <div
+                        className="c-card__image"
+                        style={style}
+                    ></div>
+                </div>
+
+                <div className="c-card__content">
+
+                    {meta}
+
+                    <h4 className="c-card__title">
+                        <div title={post_title}>
+                            {post_title}
+                        </div>
+                    </h4>
+
+                    {eventFields}
+
+                    <div className="c-card__readmore">
+                        <div className="c-btn c-btn--arrow">
+                            {window.swissLocalization['read_more']}
+                        </div>
+                    </div>
+
+                </div>
+
+            </a>
+
         </div>
     );
 };
 
-const Item = ({data: {post_title,post_image,post_permalink,post_date,event_location,event_starts,event_ends, custom_class}}) => {
-    const style = {
-        backgroundImage: "url("+post_image+")",
-    };
-    const classes = 'c-card trigger-hover '+custom_class;
 
-    const eventFields =  event_starts ? (<div className="c-card__event-fields">
-    <div className="c-card__event-time"><i className="c-icon c-icon__clock"></i>{event_starts}</div>
-    <div className="c-card__event-location"><i className="c-icon c-icon__marker"></i>{event_location}</div>
-    </div>) : ('') ;
-
-    // const meta = event_starts ? (<div className="c-card__meta">{window.swissLocalization['event']}</div>) : (<div className="c-card__meta">{post_date}</div>);
-    const meta = <p>{post_date}</p>;
-
-    return (
-
-    <div className="l-cards__item">
-        <a className={classes} href={post_permalink} aria-label={post_title} title={post_title}>
-            <div className="c-card__imagewrapper">
-                <div className="c-card__image" style={style}>
-                </div>
-            </div>
-            <div className="c-card__content">
-                {meta}
-                <h4 className="c-card__title">
-                    <div title={post_title}>{post_title}</div>
-                </h4>
-                {eventFields}
-                <div className="c-card__readmore">
-                    <div className="c-btn c-btn--arrow">{window.swissLocalization['read_more']}</div>
-                </div>
-            </div>
-
-        </a>
-    </div>
-    );
-};
-
+// Main filter component
 class Filter extends React.Component {
+
     constructor(props) {
         super(props);
 
@@ -77,6 +133,7 @@ class Filter extends React.Component {
             wpPosts: [],
             tags: [],
             loading: true,
+            error: false,
             start: 0,
             end: 11,
             perPage: 4,
@@ -84,160 +141,394 @@ class Filter extends React.Component {
         };
 
         this.handleShowMore = this.handleShowMore.bind(this);
+        this.filterByTag = this.filterByTag.bind(this);
+        this.clearFilters = this.clearFilters.bind(this);
 
+        this.filterTimeout = null;
     }
 
+
+    // Fetch posts from WordPress REST API
     fetchData() {
-        const lang = $('html').attr('data-wpml');
-        var ajaxurl = lang ? '/'+lang+'/wp-json/swiss/v1/posts/' : '/wp-json/swiss/v1/posts/';
-        $.ajax({
-            url: ajaxurl,
-            type: 'GET',
-            success: function(data) {
+
+    const currentLang = $('html').attr('data-wpml');
+
+    const lang = (!currentLang || currentLang === 'default')
+        ? ''
+        : currentLang;
+
+    const ajaxurl = lang
+        ? '/' + lang + '/wp-json/swiss/v1/posts/'
+        : '/wp-json/swiss/v1/posts/';
+
+    $.ajax({
+
+        url: ajaxurl,
+        type: 'GET',
+
+        success: function(data) {
+
+                // Make sure response is an array
+                const posts = Array.isArray(data) ? data : [];
+
                 let allTags = [];
-                for (let key in data) {
-                    let postTags = data[key]['post_tags'] ? data[key]['post_tags'].map(tag => tag.name) : [];
-                    postTags = postTags.filter(tag => allTags.indexOf(tag) == -1 && tag.length > 0);
-                    allTags = allTags.concat(postTags);
-                }
-                this.setState((prevState, props) => {
-                    return { allWpPosts: data, wpPosts: data, loading: false, tags:allTags };
+
+                posts.forEach(post => {
+
+                    // Collect unique tags
+                    const postTags = post.post_tags || [];
+
+                    postTags.forEach(tag => {
+
+                        if (
+                            tag.name &&
+                            tag.slug &&
+                            !allTags.some(
+                                item => item.slug === tag.slug
+                            )
+                        ) {
+                            allTags.push({
+                                id: tag.term_id,
+                                name: tag.name,
+                                slug: tag.slug
+                            });
+                        }
+
+                    });
+
                 });
-                if (TagFromUrl) {
-                    this.filterByTag(TagFromUrl);
-                }
+
+                // Sort tags alphabetically
+                allTags.sort((a, b) =>
+                    a.name.localeCompare(b.name)
+                );
+
+                // Apply initial URL filters
+                const initialTag = TagFromUrl;
+
+                // Filter posts by selected tag
+                const filteredPosts = this.getFilteredPosts(
+                    posts,
+                    initialTag
+                );
+
+                // Update component state
+                this.setState({
+                    allWpPosts: posts,
+                    wpPosts: filteredPosts,
+                    tags: allTags,
+                    loading: false,
+                    error: false,
+                    activeTag: initialTag,
+                    start: 0,
+                    end: 11
+                });
+
             }.bind(this),
+
+            error: function(xhr, status, error) {
+
+                console.error('Error fetching WordPress posts:', error);
+
+                this.setState({
+                    loading: false,
+                    error: true
+                });
+
+            }.bind(this)
+
         });
+
     }
 
-    componentDidMount(){
+
+    componentDidMount() {
         this.fetchData();
     }
 
-    handleShowMore(e){
-        e.preventDefault();
-        this.setState(
-            (prevState) => {
-            return {end: prevState.end + prevState.perPage};
-            }
+
+    componentWillUnmount() {
+        if (this.filterTimeout) {
+            clearTimeout(this.filterTimeout);
+        }
+    }
+
+
+    // Return posts matching the selected tag
+    getFilteredPosts(posts, tagSlug) {
+        return posts.filter(post =>
+            !tagSlug || (post.post_tags || []).some(tag => tag.slug === tagSlug)
         );
-        if (this.state.end+this.state.perPage >= this.state.wpPosts.length) {
-            $('.js-loadmore').hide();
-        }
     }
 
-    filterByTag(tag) {
-        if( $(this).attr('aria-label') === false ){
-            $(this).attr('aria-label', 'true');
-        } else {
-            $(this).attr('aria-label', 'false');
+    // Apply filters with card animation
+    applyFilters(tagSlug) {
+
+        const filteredPosts = this.getFilteredPosts(
+            this.state.allWpPosts,
+
+            tagSlug
+        );
+
+        if (this.filterTimeout) {
+            clearTimeout(this.filterTimeout);
         }
-        if (tag == 'clear-all-filters') {
-            let allWpPosts = [...this.state.allWpPosts];
-            $('.c-card').addClass('c-card--removing');
-            setTimeout(() => {
-                this.setState({
-                    wpPosts: allWpPosts,
-                    activeTag: null
-                });
-                $('.c-card').removeClass('c-card--removing');
-            }, 100);
-            if (allWpPosts.length > this.state.end) {
-                $('.js-loadmore').show();
-            }
-            return;
-        }
-        let wpPostsWithTag = [];
-        for (let key in this.state.allWpPosts) {
-            let activeTags = 0;
-            for (let key2 in this.state.allWpPosts[key].post_tags) {
-                if (this.state.allWpPosts[key].post_tags[key2].name == tag) {
-                    activeTags+=1;
-                }
-            }
-            if (activeTags > 0) {
-                wpPostsWithTag.push(this.state.allWpPosts[key]);
-            }
-        }
-        $('.c-card').addClass('c-card--removing');
-        setTimeout(() => {
-        this.setState({
-            wpPosts: wpPostsWithTag,
-            activeTag: tag
-        });
-        $('.c-card').removeClass('c-card--removing');
-    }, 100);
-        if (wpPostsWithTag.length <= this.state.end) {
-            $('.js-loadmore').hide();
-        }
-        else {
-            $('.js-loadmore').show();
-        }
+
+        $('.js-ajax-loadmore-content .c-card').addClass('c-card--removing');
+
+        this.filterTimeout = setTimeout(() => {
+
+            this.setState({
+                wpPosts: filteredPosts,
+                activeTag: tagSlug,
+                start: 0,
+                end: 11
+            }, () => {
+
+                $('.js-ajax-loadmore-content .c-card')
+                    .removeClass('c-card--removing');
+
+            });
+
+            this.filterTimeout = null;
+
+        }, 100);
+
     }
 
-    /**
-     * Handler for `enter` keypresses to allow keyboard usage of this component.
-     * @param  {[type]} e    [Event]
-     * @param  {[type]} item [WP Post item]
-     * @return {[type]}      [description]
-     */
-    handleKeyPress(e, item) {
-        if (e.keyCode == 13) {
-            this.filterByTag(item);
-        }
+
+    // Filter by tag
+    filterByTag(tagSlug) {
+
+        // Clicking the active tag deselects it
+        const newTag = this.state.activeTag === tagSlug
+            ? null
+            : tagSlug;
+
+        this.applyFilters(newTag);
+
     }
+
+
+    // Clear the tag filter
+    clearFilters() {
+
+        this.applyFilters(null);
+
+    }
+
+
+    // Show more posts
+    handleShowMore(e) {
+
+        e.preventDefault();
+
+        this.setState(prevState => ({
+            end: prevState.end + prevState.perPage
+        }));
+
+    }
+
 
     render() {
 
-        // a very dirty way to create a array of filtered wpPosts
-        const wpPosts = this.state.wpPosts.slice(this.state.start, this.state.end);
-        const tags = this.state.tags;
+        const {
+            wpPosts,
+            tags,
+            activeTag,
+            loading,
+            error,
+            start,
+            end
+        } = this.state;
+
+
+        // Posts currently visible
+        const visiblePosts = wpPosts.slice(start, end);
+
+        // Determine if more posts are available
+        const hasMorePosts = end < wpPosts.length;
+
 
         return (
+
             <React.Fragment>
 
 
-                <div className="b-blog__filters">
-                    <div className="b-blog__filters--inner">
-                        <div>
-                            {tags.map(item => item === this.state.activeTag ? <Tag key={item} class="active" aria-role="button" aria-checked="false" name={item} onKeyUp={(e) => this.handleKeyPress(e, item)} onClick={() => this.filterByTag(item)}/> : <Tag key={item} class="default" name={item} onKeyUp={(e) => this.handleKeyPress(e, item)} onClick={() => this.filterByTag(item)}/>) }
-                        </div>
+                {/* FILTERS */}
 
-                        <button className="c-tag-filter c-tag-filter--clear c-btn" aria-checked="false" onClick={() => this.filterByTag('clear-all-filters')}>
-                        { window.swissLocalization['remove_filters'] }
+                <div className="b-blog__filters">
+
+                    <div className="b-blog__filters--inner">
+
+
+                        {/* TAG FILTERS */}
+
+                        {tags.length > 0 && (
+
+                            <div className="b-blog__filter-group b-blog__filter-group--tags">
+
+                                <h3 className="b-blog__filter-title">
+                                    {window.swissLocalization['filter_topic']}
+                                </h3>
+
+                                <div className="b-blog__filter-options">
+
+                                    {tags.map(tag => (
+
+                                        <FilterButton
+                                            key={tag.slug}
+                                            name={tag.name}
+                                            active={
+                                                tag.slug === activeTag
+                                            }
+                                            onClick={() =>
+                                                this.filterByTag(tag.slug)
+                                            }
+                                        />
+
+                                    ))}
+
+                                </div>
+
+                            </div>
+
+                        )}
+
+
+
+                        {/* CLEAR FILTERS */}
+
+                        <button
+                            type="button"
+                            className="c-tag-filter c-tag-filter--clear c-btn"
+                            onClick={this.clearFilters}
+                            disabled={!activeTag}
+                        >
+                            {window.swissLocalization['remove_filter']}
                         </button>
+
+
                     </div>
+
                 </div>
+
+
+
+                {/* POSTS LISTING */}
 
                 <div className="b-blog__posts-listing">
-                    {this.state.loading && <Loading />}
 
-                <div className="b-blog__highlight-wrapper s-context s-context--grey">
-                    <div className="l-cards has-tall-cards">
-                        {/* TODO: Sooooooo we kinda need to do the actual containers
-                          and stuff here instead of in the PHP template, in order
-                          do to the layout in some sane way. Currently we are just
-                          faking it in CSS but that should be removed. */}
-                        {wpPosts.slice(0, 3).map((item, index) => <Item key={item.ID} data={item}/>)}
-                    </div>
+
+                    {/* Loading animation */}
+
+                    {loading && <Loading />}
+
+
+                    {/* Error message */}
+
+                    {error && (
+                        <p>
+                            Unable to load posts. Please try again later.
+                        </p>
+                    )}
+
+
+                    {/* No posts found */}
+
+                    {!loading && !error && wpPosts.length === 0 && (
+                        <p>
+                            No posts found.
+                        </p>
+                    )}
+
+
+
+                    {/* Highlighted first three posts */}
+
+                    {!loading && !error && visiblePosts.length > 0 && (
+
+                        <div className="b-blog__highlight-wrapper s-context s-context--grey">
+
+                            <div className="l-cards has-tall-cards">
+
+                                {visiblePosts.slice(0, 3).map(item => (
+
+                                    <Item
+                                        key={item.ID}
+                                        data={item}
+                                    />
+
+                                ))}
+
+                            </div>
+
+                        </div>
+
+                    )}
+
+
+
+                    {/* Remaining posts */}
+
+                    {!loading && !error && visiblePosts.length > 3 && (
+
+                        <div className="b-section s-context">
+
+                            <div className="l-cards l-cards--blog">
+
+                                {visiblePosts.slice(3).map(item => (
+
+                                    <Item
+                                        key={item.ID}
+                                        data={item}
+                                    />
+
+                                ))}
+
+                            </div>
+
+                        </div>
+
+                    )}
+
+
                 </div>
 
-                    <div className="b-section s-context">
-                    <div className="l-cards l-cards--blog">
-                        {wpPosts.slice(3).map((item, index) => <Item key={item.ID} data={item}/>)}
-                    </div>
-                    </div>
-                </div>
 
-                <a className="b-blog__loadmore" aria-label={ window.swissLocalization['show_more'] } href="#" onClick={this.handleShowMore}>
-                    <span aria-hidden="true" className="c-btn js-loadmore">{ window.swissLocalization['show_more'] }</span>
-                </a>
+
+                {/* LOAD MORE */}
+
+                {!loading && !error && hasMorePosts && (
+
+                    <div className="b-blog__loadmore-container">
+                        <button
+                            type="button"
+                            className="b-blog__loadmore c-btn js-loadmore"
+                            onClick={this.handleShowMore}
+                        >
+                            {window.swissLocalization['show_more']}
+                        </button>
+                    </div>
+
+                )}
+
 
             </React.Fragment>
+
         );
+
     }
+
 }
 
-if($('.js-ajax-loadmore-content').length) {
-    ReactDOM.render(<Filter />, document.querySelector('.js-ajax-loadmore-content'));
+
+// Initialize React component
+if ($('.js-ajax-loadmore-content').length) {
+
+    ReactDOM.render(
+        <Filter />,
+        document.querySelector('.js-ajax-loadmore-content')
+    );
+
 }

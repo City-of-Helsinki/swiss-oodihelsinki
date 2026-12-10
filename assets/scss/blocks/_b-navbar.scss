@@ -6,16 +6,11 @@
     background: #ffffff;
     border-bottom: 1px solid #000;
     @include z-index(header);
-    // border-bottom: 1px solid $color-grey-lighter;
     // Use sticky position if supported, otherwise fallback to relative.
     position: relative;
     @supports (position: sticky) {
         position: sticky;
     }
-
-    // @include bp(sm) {
-    //     border-top: 1px solid $color-grey-lighter;
-    // }
 
     &__container {
         @include container;
@@ -33,20 +28,63 @@
     &__logo {
         margin-left: auto;
         z-index: 200;
-        background-image: url(../img/logo-black.svg);
-        background-size: contain;
+        background-size: 100% auto;
         background-repeat: no-repeat;
         background-position: center left;
         font-size: 0px;
-        height: $b-navbar-height - 20px;
         transition: all 0.2s ease-in-out;
-        width: 75px;
         margin-right: 0;
+        height: 40px;
+        height: 65px; //same as nav
+        @media screen and (max-width:767px){
+            width: 170px;  // When Helsinki OODI -logo shows
+        }
+        @media screen and (min-width:768px){
+            height: $b-navbar-height - 20px;
+        }
+        @media screen and (min-width:768px){
+            background-size: contain;
+        }
 
+        &.js-navbar-logo{
+
+            &__fi,
+            &__en{
+                background-image: url(../img/oodi_tekstitunnus_lyhyt_fi_en.svg);
+                @media screen and (min-width:768px){
+                    background-image: url(../img/oodi_nav_black.svg);
+                }
+            }
+
+            &__sv{
+                background-image: url(../img/oodi_tekstitunnus_lyhyt_sv.svg);
+                @media screen and (min-width:768px){
+                    background-image: url(../img/oodi_nav_black_sv.svg);
+                }
+            }
+
+            
+        }
+
+
+        &.logofi{
+            background-image: url(../img/oodi_tekstitunnus_fi.svg);
+        }
+        &.b-site-header-en{
+            background-image: url(../img/oodi_tekstitunnus_en.svg);
+        }
+        &.b-site-header-sv{
+            background-image: url(../img/oodi_tekstitunnus_sv.svg);
+        }
+
+        .is-scrolled &{
+            @media screen and (min-width:768px){
+                width: 75px; // When OODI -logo shows
+            }
+        }
         @include bp(sm) {
             width: 0px;
             .is-scrolled & {
-                width: 75px;
                 @include spacing(margin, right, box);
             }
         }

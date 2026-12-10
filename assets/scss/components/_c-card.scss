@@ -10,7 +10,6 @@
     }
 
     &__image {
-        // background: url(http://fakeimg.pl/650x450/000000/fff/?text=img) center center no-repeat;
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
@@ -23,7 +22,7 @@
         @include bp(md) {
             width: auto;
             height: auto;
-            padding-top: 100%;
+            padding-top: 60%;
             .c-card--page & {
                 padding-top: 55%;
             }
@@ -32,7 +31,7 @@
         .c-card--tall &:not(&--single),
         .has-tall-cards &:not(&--single) {
             @include bp(md) {
-                padding-top: 125%;
+                padding-top: 60%;
             }
         }
 

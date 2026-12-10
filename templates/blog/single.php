@@ -52,7 +52,22 @@
                 </div>
             </div>
         </div>
-        <div class="b-subpage-hero__image" style="background-image:url(<?php echo \Evermade\Swiss\featuredImageUrl('hero-extra-large'); ?>)"></div>
+
+        <?php $article_img = get_field('article_image_square');
+        if (!empty($article_img)) :
+            $size = 'post_large';
+            $url = $article_img['sizes'][$size];
+            $alt = $article_img['alt'];
+            $width = $article_img['sizes'][$size . '-width'];
+            $height = $article_img['sizes'][$size . '-height'];
+        ?>
+            <div class="b-subpage-hero__inlineimg">
+                <img src="<?php echo esc_url($url); ?>" alt="<?php echo esc_attr($alt); ?>" width="<?php echo esc_attr($width); ?>" height="<?php echo esc_attr($height); ?>" />
+            </div>
+        <?php else: ?>
+            <div class="b-subpage-hero__image" style="background-image:url(<?php echo esc_url(\Evermade\Swiss\featuredImageUrl('hero-extra-large')); ?>)"></div>
+        <?php endif; ?>
+
     </section>
 </div>
 

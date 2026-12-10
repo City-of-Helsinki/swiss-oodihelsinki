@@ -11,9 +11,9 @@
             <?php endif; ?>
 
             <div class="b-footer__logo">
-                <a href="<?php bloginfo('url'); ?>" title="<?php bloginfo('name'); ?>">
-                    <img alt="<?php _e('Oodi', 'swiss');?>" src="<?php echo get_template_directory_uri(); ?>/assets/img/logo-black.svg" alt="<?php bloginfo('name'); ?>">
-                </a>
+               
+
+            
             </div>
             <nav class="b-footer__navigation" aria-label="<?php _e('Footer navigation', 'swiss');?>">
                 <?php wp_nav_menu(array(
@@ -29,37 +29,49 @@
         <div class="b-footer__lower">
             <div class="b-footer__logos">
                 <div class="b-footer__logos-item b-footer__logos-item--helsinki">
-                    <img class="b-footer__logos-item__logo--helsinki" alt="<?php _e('Oodi', 'swiss');?>" src="
-                        <?php
-                            global $sitepress;
-                            $logo = $sitepress->get_current_language() == 'sv' ? 'helsingfors_logo.svg' : 'helsinki-logo2.svg';
-                            echo get_template_directory_uri() . '/assets/img/' . $logo;
-                        ?>"
-                        alt="<?php bloginfo('name'); ?>">
+                <?php if(ICL_LANGUAGE_CODE=='en'): ?>
+                        <a href="https://www.hel.fi/library" title="hel.fi/library Opens a different website">
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/helsinki_library.svg" aria-label="
+City of Helsinki: Helsinki Library" alt="Helsinki Library" width="400">
+                        </a>
+                <?php elseif(ICL_LANGUAGE_CODE=='fi'): ?>
+                    <a href="https://www.hel.fi/kirjasto" title="hel.fi/kirjasto Avautuu uuteen sivustoon">
+                        <img 
+                            src="<?php echo get_template_directory_uri(); ?>/assets/img/helsinki_kirjasto.svg" 
+                            alt="Helsinki kirjasto" 
+                            width="400" 
+                            height="141">
+                    </a>
+                <?php elseif(ICL_LANGUAGE_CODE=='sv'): ?>
+                    <a href="https://www.hel.fi/bibliotek" title="hel.fi/bibliotek Länk leder till extern tjänst">
+                        <img 
+                            src="<?php echo get_template_directory_uri(); ?>/assets/img/helsingfors_bibliotek.svg" 
+                            aria-label="Helsingfors stad: Helsingfors bibliotek" 
+                            alt="Helsingfors bibliotek" 
+                            width="400">
+                    </a>
+                <?php else: ?>
+                    <a href="https://www.hel.fi/kirjasto" title="hel.fi/kirjasto Avautuu uuteen sivustoon">
+                        <img 
+                            src="<?php echo get_template_directory_uri(); ?>/assets/img/helsinki_kirjasto.svg" 
+                            aria-label="Helsingin kaupunki: Helsinki kirjasto" 
+                            alt="Helsinki kirjasto" 
+                            width="400" 
+                            height="141">
+                    </a>
+                <?php endif; ?>
+        
                 </div>
 
                 <div class="b-footer__logos-item b-footer__logos-item--library">
-
                     <?php if( have_rows('footer_image_links', 'option') ): ?>
                         <?php while( have_rows('footer_image_links', 'option') ): the_row(); ?>
-                        <a href="<?php the_sub_field('link_url'); ?>" title="<?php the_sub_field('link_url'); ?>" target="_blank">
+                        <a href="<?php the_sub_field('link_url'); ?>" title="<?php the_sub_field('link_url'); ?>">
                             <img alt="<?php the_sub_field('link_url'); ?>" class="b-footer__logos-item__logo--library"
                                 src="<?php echo get_sub_field('link_logo')['sizes']['large']; ?>"/>
                         </a>
                         <?php endwhile; ?>
                     <?php endif; ?>
-
-                    <?php /*
-                    <a href="https://www.kirjastot.fi/" title="kirjastot.fi" target="_blank">
-                        <img alt="<?php _e('Library', 'swiss');?>" class="b-footer__logos-item__logo--library"
-                            src="<?php echo get_template_directory_uri(); ?>/assets/img/library_logo2.svg"/>
-                    </a>
-
-                    <a href="https://www.helmet.fi/" title="helmet.fi" target="_blank">
-                        <img alt="<?php _e('Helmet', 'swiss');?>" class="b-footer__logos-item__logo--library"
-                            src="<?php echo get_template_directory_uri(); ?>/assets/img/logo-helmet.svg"/>
-                    </a>
-                    */ ?>
                 </div>
             </div>
 

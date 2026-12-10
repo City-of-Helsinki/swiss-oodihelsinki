@@ -35,3 +35,119 @@
         display: none;
     }
 }
+
+
+
+
+.hds-notification {
+    font-size: 1.8rem;
+    @include container();
+    &__oodi{
+        background-color: #dedfe1;
+        border: solid black;
+        border-width: 0 0 0 8px;
+        min-height: 88px;
+        box-sizing: border-box;
+        color: black;
+        padding: 16px;
+        position: static;
+        width: 100%;
+        max-width: 90%;
+        @include bp(sm) { //769px?
+           
+        }
+        @include bp(md) { //999?
+        
+        }
+
+        @include bp(lg) { //1190?
+           
+        }
+
+
+        @media screen and (min-width:1400px){
+            max-width: 1270px;
+        }
+
+        z-index: auto;
+        margin: 25px auto;
+
+        .hds-notification__content{
+            position:relative;
+            width:100%;
+            height:auto;
+        }
+
+
+        .hds-notification__label{
+            display:flex;
+            align-items: center;
+            padding-bottom: 5px;
+            span{
+                display:inline-block;
+                font-size: 1.6rem;
+                font-weight: 700;
+                letter-spacing: 0;
+                margin-right: 2em;
+                font-family: HelsinkiGroteskBold, Arial, sans-serif;
+                line-height: 100%;
+            }
+
+            span.hds-icon{
+                width:24px;
+                height:24px;
+                margin-right:0.5em;
+                align-self: flex-start;
+                svg{
+                    width:24px;
+                    height:24px;
+                }
+            }
+        }
+
+
+
+        button.js-close-notice{
+            position:absolute;
+            top: -1rem;
+            right: -1rem;
+            background: none;
+            display: inline-block;
+            padding: 0 12px;
+            font-family: HelsinkiGroteskBold, sans-serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+            line-height: 1.2;
+            border: none;
+            width: 45px;
+            height: 45px;
+            text-align: center;
+        }
+
+
+        .hds-notification__body{
+            p{
+                font-size: 1.6rem;
+            }
+            a{
+                text-decoration:underline;
+                &:hover, &:active, &:focus{
+                    text-decoration:underline;
+                }
+
+                &.c-btn{
+                    margin-top: 5px;
+                    text-decoration:none;
+                    &:hover, &:active, &:focus{
+                        text-decoration:none;
+                    }
+                }
+            }
+
+        }
+    }
+
+
+
+
+}

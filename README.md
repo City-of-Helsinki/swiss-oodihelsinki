@@ -35,3 +35,5 @@ Base theme & modular building blocks for WordPress created by Evermade.
 * Joonas Pyhtilä
 * Jaakko  Alajoki
 * Tuomas Hirvonen
+* Jani Tantarimäki
+* Heini Etholén
